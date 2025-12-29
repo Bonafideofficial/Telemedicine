@@ -1,0 +1,87 @@
+{
+  "summary": {
+    "title": "Telemedicine App Model",
+    "owner": "Project Group",
+    "description": "Healthcare Threat Model"
+  },
+  "detail": {
+    "diagrams": [
+      {
+        "title": "Main Flow",
+        "id": 0,
+        "diagramType": "STRIDE",
+        "cells": [
+          {
+            "type": "tm.Actor",
+            "name": "Patient",
+            "id": "patient_001",
+            "position": { "x": 50, "y": 200 },
+            "size": { "width": 100, "height": 80 },
+            "z": 1
+          },
+          {
+            "type": "tm.Boundary",
+            "name": "Public/Cloud Boundary",
+            "id": "boundary_001",
+            "stroke": "red",
+            "points": [ { "x": 200, "y": 50 }, { "x": 200, "y": 450 } ],
+            "z": 0
+          },
+          {
+            "type": "tm.Process",
+            "name": "Web/API Server",
+            "id": "server_001",
+            "position": { "x": 300, "y": 200 },
+            "size": { "width": 120, "height": 80 },
+            "z": 2,
+            "hasOpenThreats": true,
+            "threats": [
+              {
+                "title": "Unauthorized Access",
+                "type": "Spoofing",
+                "status": "Open",
+                "severity": "High",
+                "description": "Attacker impersonates a doctor or patient.",
+                "mitigation": "Enforce Multi-Factor Authentication (MFA)."
+              }
+            ]
+          },
+          {
+            "type": "tm.Store",
+            "name": "PHI Database",
+            "id": "db_001",
+            "position": { "x": 550, "y": 200 },
+            "size": { "width": 120, "height": 80 },
+            "z": 3,
+            "threats": [
+              {
+                "title": "Data Breach",
+                "type": "Information Disclosure",
+                "status": "Open",
+                "severity": "Critical",
+                "description": "Direct access to patient medical records.",
+                "mitigation": "Encryption at rest and strict IAM policies."
+              }
+            ]
+          },
+          {
+            "type": "tm.Flow",
+            "name": "HTTPS Traffic",
+            "id": "flow_001",
+            "source": { "id": "patient_001" },
+            "target": { "id": "server_001" },
+            "z": 4
+          },
+          {
+            "type": "tm.Flow",
+            "name": "SQL Query",
+            "id": "flow_002",
+            "source": { "id": "server_001" },
+            "target": { "id": "db_001" },
+            "z": 5
+          }
+        ]
+      }
+    ]
+  }
+}
